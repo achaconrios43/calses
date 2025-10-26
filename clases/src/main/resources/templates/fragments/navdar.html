@@ -1,0 +1,17 @@
+
+<nav th:fragment="nav" class="w-full bg-gray-900 bg-opacity-90 shadow-lg">
+  <div class="max-w-5xl mx-auto px-4">
+    <div class="flex items-center justify-between h-16">
+      <div class="flex items-center">
+        <a th:href="@{/}" class="text-white font-bold text-lg tracking-wide">SERVICIO COMMODITIES DATA CENTER & MEGACENTRALES</a>
+      </div>
+      <div class="flex space-x-4">
+        <a th:href="@{/}" class="text-gray-100 hover:text-white px-3 py-2 rounded transition">Servicio</a>
+        <a th:href="@{/login}" class="text-gray-100 hover:text-white px-3 py-2 rounded transition">Login</a>
+        <a th:href="@{/register}" class="text-gray-100 hover:text-white px-3 py-2 rounded transition" th:unless="${#authentication?.name}">Register</a>
+        <span th:if="${#authentication?.name}" class="text-accent font-semibold px-3">Usuario: <span th:text="${#authentication.name}"></span></span>
+        <a th:href="@{/logout}" th:if="${#authentication?.name}" class="text-gray-300 hover:text-white px-3 py-2 rounded transition">Logout</a>
+      </div>
+    </div>
+  </div>
+</nav>
